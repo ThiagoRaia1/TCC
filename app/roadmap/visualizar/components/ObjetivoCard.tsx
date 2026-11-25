@@ -173,9 +173,12 @@ export default function ObjetivoCard({
         ...roadmapContext,
         etapas: roadmapContext.etapas.map((etapa) => ({
           ...etapa,
-          objetivos: etapa.objetivos.filter(
-            (objetivo) => objetivo.id !== objetivoId,
-          ),
+          objetivos: etapa.objetivos
+            .filter((objetivo) => objetivo.id !== objetivoId)
+            .map((objetivo, index) => ({
+              ...objetivo,
+              ordem: index + 1,
+            })),
         })),
       };
 
@@ -350,7 +353,7 @@ export default function ObjetivoCard({
             </View>
             <View style={{ gap: 4, flex: 1 }}>
               <Text style={styles.objetivoTituloText} selectable={false}>
-                {objetivo.titulo}
+                {objetivo.ordem}. {objetivo.titulo}
               </Text>
               <Text style={styles.objetivoDescricaoText} selectable={false}>
                 {objetivo.descricao != "" ? (

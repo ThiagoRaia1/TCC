@@ -342,7 +342,7 @@ export default function Visualizar() {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={globalStyles.buttonWithIcon}
+            style={[globalStyles.buttonWithIcon, { height: 50 }]}
             onPress={() => setModalPraticarVisible(true)}
           >
             <Play size={18} color="#fff" />
@@ -689,32 +689,34 @@ export default function Visualizar() {
 
               {tipoPratica === "etapas" && (
                 <ScrollView style={styles.listaEtapas}>
-                  {roadmapContext?.etapas?.map((etapa) => {
-                    const selecionada = etapasSelecionadas.includes(etapa.id);
+                  {[...(roadmapContext?.etapas ?? [])]
+                    .sort((a, b) => a.ordem - b.ordem)
+                    .map((etapa) => {
+                      const selecionada = etapasSelecionadas.includes(etapa.id);
 
-                    return (
-                      <TouchableOpacity
-                        key={etapa.id}
-                        style={styles.itemEtapa}
-                        onPress={() => alternarEtapa(etapa.id)}
-                      >
-                        <View
-                          style={[
-                            styles.checkbox,
-                            selecionada && styles.checkboxSelecionado,
-                          ]}
+                      return (
+                        <TouchableOpacity
+                          key={etapa.id}
+                          style={styles.itemEtapa}
+                          onPress={() => alternarEtapa(etapa.id)}
                         >
-                          {selecionada && (
-                            <Text style={styles.checkboxTexto}>✓</Text>
-                          )}
-                        </View>
+                          <View
+                            style={[
+                              styles.checkbox,
+                              selecionada && styles.checkboxSelecionado,
+                            ]}
+                          >
+                            {selecionada && (
+                              <Text style={styles.checkboxTexto}>✓</Text>
+                            )}
+                          </View>
 
-                        <Text style={styles.itemEtapaTexto}>
-                          {etapa.titulo}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  })}
+                          <Text style={styles.itemEtapaTexto}>
+                            {etapa.ordem}. {etapa.titulo}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
                 </ScrollView>
               )}
 

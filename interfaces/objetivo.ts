@@ -6,6 +6,7 @@ export interface IObjetivo {
   descricao: string;
   anotacao: string;
   concluido: boolean;
+  ordem: number;
   referencias?: IReferencia[];
 }
 
@@ -14,6 +15,7 @@ export interface ICriarObjetivo {
   descricao?: string;
   anotacao?: string;
   concluido: boolean;
+  ordem: number;
   referencias?: ICriarReferencia[];
 }
 
@@ -22,5 +24,6 @@ export interface IUpdateObjetivo {
   descricao?: string;
   anotacao?: string;
   concluido?: boolean;
+  ordem?: number;
   referencias?: IUpdateReferencia[];
 }

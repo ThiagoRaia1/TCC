@@ -12,6 +12,7 @@ export default function Header() {
       <View style={styles.container}>
         <TouchableOpacity
           style={styles.logoContainer}
+          disabled={pathname === "/roadmap" || pathname === "/"}
           onPress={() => {
             if (isAuthenticated) {
               router.push("/roadmap");

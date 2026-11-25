@@ -104,7 +104,10 @@ export default function EtapaCard({
       const titulo = tituloNovoObjetivo[etapaId]?.trim();
       const descricao = descricaoNovoObjetivo[etapaId]?.trim();
 
-      if (!titulo || !descricao) return;
+      if (!titulo) {
+        alert("Título do objetivo é obrigatório.");
+        return;
+      }
 
       const novoRoadmap: IUpdateRoadmap = {
         ...roadmapContext,
@@ -127,7 +130,15 @@ export default function EtapaCard({
 
       const atualizado = await updateRoadmap(novoRoadmap);
 
-      setRoadmapContext(atualizado);
+      const roadmapOrdenado: IRoadmap = {
+        ...atualizado,
+        etapas: atualizado.etapas.map((etapa: IEtapa) => ({
+          ...etapa,
+          objetivos: [...etapa.objetivos].sort((a, b) => a.ordem - b.ordem),
+        })),
+      };
+
+      setRoadmapContext(roadmapOrdenado);
 
       // Limpa título
       setTituloNovoObjetivo((prev) => ({
@@ -466,7 +477,7 @@ export default function EtapaCard({
         <View style={styles.etapaContent}>
           {/* Objetivos */}
           {[...etapa.objetivos]
-            .sort((a, b) => a.id - b.id)
+            .sort((a, b) => a.ordem - b.ordem)
             .map((obj) => {
               return (
                 <ObjetivoCard
@@ -547,26 +558,17 @@ export default function EtapaCard({
                     globalStyles.confirmButton,
                     {
                       borderWidth: 0,
-                      backgroundColor:
-                        tituloNovoObjetivo[etapa.id] &&
-                        descricaoNovoObjetivo[etapa.id]
-                          ? colors.green
-                          : "#555",
+                      backgroundColor: tituloNovoObjetivo[etapa.id]
+                        ? colors.green
+                        : "#555",
                       alignSelf: "flex-end",
                       width: 125,
-                      opacity:
-                        tituloNovoObjetivo[etapa.id] &&
-                        descricaoNovoObjetivo[etapa.id]
-                          ? 1
-                          : 0.6,
+                      opacity: tituloNovoObjetivo[etapa.id] ? 1 : 0.6,
                       marginTop: 0,
                       height: 36,
                     },
                   ]}
-                  enabled={
-                    !!tituloNovoObjetivo[etapa.id] &&
-                    !!descricaoNovoObjetivo[etapa.id]
-                  }
+                  enabled={!!tituloNovoObjetivo[etapa.id]}
                   label={
                     <View style={{ flexDirection: "row", gap: 10 }}>
                       <Text

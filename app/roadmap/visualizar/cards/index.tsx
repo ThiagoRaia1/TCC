@@ -224,7 +224,7 @@ export default function Cards() {
         </View>
 
         <TouchableOpacity
-          style={globalStyles.buttonWithIcon}
+          style={[globalStyles.buttonWithIcon, { height: 50 }]}
           onPress={abrirCadastro}
         >
           <Plus size={19} color="#fff" />
@@ -240,9 +240,14 @@ export default function Cards() {
             roadmap.
           </Text>
 
-          <TouchableOpacity style={styles.botaoVazio} onPress={abrirCadastro}>
+          <TouchableOpacity
+            style={[globalStyles.buttonWithIcon, { height: 50 }]}
+            onPress={abrirCadastro}
+          >
             <Plus size={18} color="#fff" />
-            <Text style={styles.botaoAdicionarTexto}>Criar primeiro card</Text>
+            <Text style={globalStyles.buttonWithIconText}>
+              Criar primeiro card
+            </Text>
           </TouchableOpacity>
         </View>
       ) : (
@@ -354,26 +359,29 @@ export default function Cards() {
               {/* ETAPA */}
               <Text style={styles.inputLabel}>Etapa*</Text>
 
-              {etapas.map((etapa) => (
-                <TouchableOpacity
-                  key={etapa.id}
-                  style={[
-                    styles.opcaoSelecao,
-                    etapaSelecionadaId === etapa.id && styles.opcaoSelecionada,
-                  ]}
-                  onPress={() => selecionarEtapa(etapa.id)}
-                >
-                  <Text
+              {[...etapas]
+                .sort((a, b) => a.ordem - b.ordem)
+                .map((etapa) => (
+                  <TouchableOpacity
+                    key={etapa.id}
                     style={[
-                      styles.opcaoTexto,
+                      styles.opcaoSelecao,
                       etapaSelecionadaId === etapa.id &&
-                        styles.opcaoTextoSelecionado,
+                        styles.opcaoSelecionada,
                     ]}
+                    onPress={() => selecionarEtapa(etapa.id)}
                   >
-                    {etapa.titulo}
-                  </Text>
-                </TouchableOpacity>
-              ))}
+                    <Text
+                      style={[
+                        styles.opcaoTexto,
+                        etapaSelecionadaId === etapa.id &&
+                          styles.opcaoTextoSelecionado,
+                      ]}
+                    >
+                      {etapa.ordem}. {etapa.titulo}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
 
               {/* OBJETIVO */}
               <Text style={styles.inputLabel}>Objetivo (opcional)</Text>
@@ -387,7 +395,7 @@ export default function Cards() {
                   Esta etapa ainda não possui objetivos cadastrados.
                 </Text>
               ) : (
-                <View style={{}}>
+                <View>
                   {/* Opção sem objetivo */}
                   <TouchableOpacity
                     style={[
@@ -409,32 +417,34 @@ export default function Cards() {
                   </TouchableOpacity>
 
                   {/* Objetivos da etapa */}
-                  {objetivos.map((objetivo) => {
-                    const selecionado = objetivoSelecionadoId === objetivo.id;
+                  {[...objetivos]
+                    .sort((a, b) => a.ordem - b.ordem)
+                    .map((objetivo) => {
+                      const selecionado = objetivoSelecionadoId === objetivo.id;
 
-                    return (
-                      <TouchableOpacity
-                        key={objetivo.id}
-                        style={[
-                          styles.opcaoSelecao,
-                          selecionado && styles.opcaoSelecionada,
-                        ]}
-                        onPress={() =>
-                          selecionarObjetivo(objetivo.id, etapaSelecionadaId!)
-                        }
-                        activeOpacity={0.7}
-                      >
-                        <Text
+                      return (
+                        <TouchableOpacity
+                          key={objetivo.id}
                           style={[
-                            styles.opcaoTexto,
-                            selecionado && styles.opcaoTextoSelecionado,
+                            styles.opcaoSelecao,
+                            selecionado && styles.opcaoSelecionada,
                           ]}
+                          onPress={() =>
+                            selecionarObjetivo(objetivo.id, etapaSelecionadaId!)
+                          }
+                          activeOpacity={0.7}
                         >
-                          {objetivo.titulo}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  })}
+                          <Text
+                            style={[
+                              styles.opcaoTexto,
+                              selecionado && styles.opcaoTextoSelecionado,
+                            ]}
+                          >
+                            {objetivo.ordem}. {objetivo.titulo}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
                 </View>
               )}
             </ScrollView>
