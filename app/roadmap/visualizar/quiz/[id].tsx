@@ -212,10 +212,14 @@ export default function VisualizarQuiz() {
               <ClipboardList size={25} color="#2563EB" />
             </View>
 
-            <View style={styles.headerText}>
+            <View style={[styles.headerText, editando && { gap: 4 }]}>
               {editando ? (
                 <TextInput
-                  style={[styles.headerTitle, styles.editableInput]}
+                  style={[
+                    styles.headerTitle,
+                    styles.editableInput,
+                    { backgroundColor: "white" },
+                  ]}
                   value={quizEditado?.titulo ?? ""}
                   onChangeText={(valor) => atualizarQuiz("titulo", valor)}
                   placeholder="Título do quiz"
@@ -226,10 +230,14 @@ export default function VisualizarQuiz() {
 
               {/* DESCRIÇÃO */}
               {editando || quiz.descricao ? (
-                <View style={styles.descriptionCard}>
+                <View>
                   {editando ? (
                     <TextInput
-                      style={[styles.description, styles.editableInput]}
+                      style={[
+                        styles.description,
+                        styles.editableInput,
+                        { backgroundColor: "white" },
+                      ]}
                       value={quizEditado?.descricao ?? ""}
                       onChangeText={(valor) =>
                         atualizarQuiz("descricao", valor)
@@ -526,11 +534,8 @@ const styles = StyleSheet.create({
     color: "#64748B",
   },
 
-  descriptionCard: {},
-
   description: {
     fontSize: 15,
-    lineHeight: 23,
     color: "#475569",
   },
 
@@ -732,7 +737,9 @@ const styles = StyleSheet.create({
     borderColor: "#93C5FD",
     borderRadius: 8,
     paddingHorizontal: 10,
+    paddingVertical: 4,
     backgroundColor: "#F8FAFC",
+    height: 50,
   },
 
   alternativeTextContainer: {
