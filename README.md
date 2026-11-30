@@ -2,7 +2,7 @@
 
 Aplicação multiplataforma desenvolvida com **React Native**, **Expo** e **Expo Router** para criação e acompanhamento de roadmaps personalizados de estudo.
 
-A interface permite ao usuário organizar objetivos de aprendizado em etapas, acompanhar o progresso e acessar as próprias informações de perfil.
+A interface permite ao usuário organizar objetivos de aprendizado em etapas, acompanhar o progresso e acessar as próprias informações de perfil. O projeto é composto por este aplicativo frontend e por uma API backend em repositório separado.
 
 ## Funcionalidades
 
@@ -17,6 +17,8 @@ A interface permite ao usuário organizar objetivos de aprendizado em etapas, ac
 
 ## Tecnologias
 
+### Frontend
+
 - Expo 54
 - React 19
 - React Native 0.81
@@ -28,6 +30,14 @@ A interface permite ao usuário organizar objetivos de aprendizado em etapas, ac
 - Lexical
 - React Native WebView
 - Lucide React Native
+
+### Backend
+
+- NestJS 11
+- TypeScript
+- PostgreSQL com TypeORM
+- JWT para autenticação
+- Supabase Client
 
 ## Estrutura do projeto
 
@@ -67,7 +77,15 @@ cd TCC
 npm install
 ```
 
-3. Inicie o projeto:
+3. Configure a URL da API no arquivo `.env` na raiz do frontend:
+
+```env
+EXPO_PUBLIC_BACKEND_API_URL=https://backend-tcc-nu.vercel.app
+```
+
+O cliente HTTP do aplicativo usa essa variável como endereço base para as chamadas à API. Para usar um backend local, substitua o valor pela URL acessível a partir do dispositivo ou emulador.
+
+4. Inicie o projeto:
 
 ```bash
 npm start
@@ -90,16 +108,19 @@ npm run web
 | `npm run ios` | Abre o projeto no iOS |
 | `npm run web` | Executa o projeto no navegador |
 
-## Configuração
+## Backend
 
-A aplicação utiliza autenticação baseada em token JWT. O token é armazenado no dispositivo por meio do **AsyncStorage** e validado na inicialização.
+A API é mantida separadamente e desenvolvida com NestJS. Ela disponibiliza recursos para autenticação e gerenciamento de usuários, roadmaps, etapas, objetivos, referências, quizzes, questões, respostas, tentativas, cards e caderno de erros.
 
-A comunicação com o backend é centralizada no diretório `services/`. Antes de executar funcionalidades que dependam da API, configure corretamente o endereço e os endpoints utilizados pelo serviço HTTP e pelo Socket.IO.
+- Repositório: [ThiagoRaia1/backend-tcc](https://github.com/ThiagoRaia1/backend-tcc)
+- URL publicada: https://backend-tcc-nu.vercel.app
+
+Para executar ou configurar a API, consulte as instruções e variáveis de ambiente no repositório do backend.
 
 ## Aplicação publicada
 
-- Versão web: https://tcc-zeta-nine.vercel.app
-- Repositório: https://github.com/ThiagoRaia1/TCC
+- Aplicação web: https://tcc-zeta-nine.vercel.app
+- Repositório frontend: https://github.com/ThiagoRaia1/TCC
 
 ## Licença
 
